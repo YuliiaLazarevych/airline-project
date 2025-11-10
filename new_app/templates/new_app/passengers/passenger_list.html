@@ -1,0 +1,7 @@
+<h2>Список пасажирів</h2>
+<ul>
+    {% for passenger in passengers %}
+        <li><a href="{% url 'passenger_detail' passenger.id %}">{{ passenger.full_name }}</a></li>
+    {% endfor %}
+</ul>
+<a href="{% url 'passenger_new' %}">Додати пасажира</a>

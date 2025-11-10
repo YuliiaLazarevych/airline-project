@@ -1,0 +1,12 @@
+<h2>{{ flight }}</h2>
+<p>Номер: {{ flight.flight_number }}</p>
+<p>Виліт: {{ flight.departure_time }}</p>
+<p>Приліт: {{ flight.arrival_time }}</p>
+<p>Статус: {{ flight.status }}</p>
+<p>Аеропорт: {{ flight.airport_airport_id }}</p>
+<p>Літак: {{ flight.aircraft_aircraft_id }}</p>
+<a href="{% url 'flight_edit' flight.id %}">Редагувати</a>
+<form method="post" action="{% url 'flight_delete' flight.id %}">
+    {% csrf_token %}
+    <button type="submit">Видалити</button>
+</form>

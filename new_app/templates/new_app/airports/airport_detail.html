@@ -1,0 +1,10 @@
+<h2>{{ airport }}</h2>
+<p>Назва: {{ airport.name }}</p>
+<p>Код: {{ airport.code }}</p>
+<p>Місто: {{ airport.city }}</p>
+<p>Країна: {{ airport.country }}</p>
+<a href="{% url 'airport_edit' airport.id %}">Редагувати</a>
+<form method="post" action="{% url 'airport_delete' airport.id %}">
+    {% csrf_token %}
+    <button type="submit">Видалити</button>
+</form>

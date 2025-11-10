@@ -1,0 +1,8 @@
+<h2>{{ employee.get_role }}</h2>
+<p>Телефон: {{ employee.phone }}</p>
+<p>Email: {{ employee.email }}</p>
+<a href="{% url 'employee_edit' employee.id %}">Редагувати</a>
+<form method="post" action="{% url 'employee_delete' employee.id %}">
+    {% csrf_token %}
+    <button type="submit">Видалити</button>
+</form>

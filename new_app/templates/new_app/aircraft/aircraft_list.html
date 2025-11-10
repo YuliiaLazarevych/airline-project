@@ -1,0 +1,9 @@
+<h2>Список літаків</h2>
+<ul>
+    {% for aircraft in aircraft %}
+        <li>
+            <a href="{% url 'aircraft_detail' aircraft.id %}">{{ aircraft }}</a>
+        </li>
+    {% endfor %}
+</ul>
+<a href="{% url 'aircraft_new' %}">Додати літак</a>

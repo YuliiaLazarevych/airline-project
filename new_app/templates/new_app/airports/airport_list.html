@@ -1,0 +1,9 @@
+<h2>Список аеропортів</h2>
+<ul>
+    {% for airport in airports %}
+        <li>
+            <a href="{% url 'airport_detail' airport.id %}">{{ airport }}</a>
+        </li>
+    {% endfor %}
+</ul>
+<a href="{% url 'airport_new' %}">Додати аеропорт</a>

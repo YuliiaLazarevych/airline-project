@@ -1,0 +1,9 @@
+<h2>Список квитків</h2>
+<ul>
+    {% for ticket in tickets %}
+        <li>
+            <a href="{% url 'ticket_detail' ticket.id %}">{{ ticket }}</a>
+        </li>
+    {% endfor %}
+</ul>
+<a href="{% url 'ticket_new' %}">Додати квиток</a>
