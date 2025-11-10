@@ -1,0 +1,11 @@
+<h2>{{ aircraft }}</h2>
+<p>Модель: {{ aircraft.model }}</p>
+<p>Місткість: {{ aircraft.capacity }}</p>
+<p>Виробник: {{ aircraft.manufacturer }}</p>
+<p>Аеропорт: {{ aircraft.airport_airport_id }}</p>
+
+<a href="{% url 'aircraft_edit' aircraft.id %}">Редагувати</a>
+<form method="post" action="{% url 'aircraft_delete' aircraft.id %}">
+    {% csrf_token %}
+    <button type="submit">Видалити</button>
+</form>

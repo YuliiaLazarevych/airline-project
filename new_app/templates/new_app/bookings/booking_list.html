@@ -1,0 +1,7 @@
+<h2>Список бронювань</h2>
+<ul>
+    {% for booking in bookings %}
+        <li><a href="{% url 'booking_detail' booking.id %}">{{ booking }}</a></li>
+    {% endfor %}
+</ul>
+<a href="{% url 'booking_new' %}">Додати бронювання</a>

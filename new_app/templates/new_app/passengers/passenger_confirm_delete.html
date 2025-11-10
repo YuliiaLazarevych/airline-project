@@ -1,0 +1,6 @@
+<h2>Видалити {{ passenger }}?</h2>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Так, видалити</button>
+</form>
+<a href="{% url 'passenger_detail' passenger.id %}">Скасувати</a>

@@ -1,0 +1,9 @@
+<h2>{{ passenger.full_name }}</h2>
+<p>Паспорт: {{ passenger.passport_number }}</p>
+<p>Телефон: {{ passenger.phone }}</p>
+<p>Email: {{ passenger.email }}</p>
+<a href="{% url 'passenger_edit' passenger.id %}">Редагувати</a>
+<form method="post" action="{% url 'passenger_delete' passenger.id %}">
+    {% csrf_token %}
+    <button type="submit">Видалити</button>
+</form>

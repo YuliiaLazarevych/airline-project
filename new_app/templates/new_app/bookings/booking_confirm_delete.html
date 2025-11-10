@@ -1,0 +1,6 @@
+<h2>Видалити {{ booking }}?</h2>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Так, видалити</button>
+</form>
+<a href="{% url 'booking_detail' booking.id %}">Скасувати</a>
