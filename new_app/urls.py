@@ -50,4 +50,8 @@ urlpatterns = [
     path('tickets/edit/<int:pk>/', views.ticket_edit, name='ticket_edit'),
     path('tickets/new/', views.ticket_edit, name='ticket_new'),
     path('tickets/delete/<int:pk>/', views.ticket_delete, name='ticket_delete'),
+
+    path('external/', views.external_films_view, name='external_films_view'),
+    path('external/delete/<int:film_id>/', views.delete_external_film, name='delete_external_film'),
+
 ]

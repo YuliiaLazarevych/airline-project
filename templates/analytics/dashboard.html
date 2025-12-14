@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Дашборд Авіакомпанії</title>
+
+    {{ bokeh_resources|safe }}
+
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; padding: 20px; }
+        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+
+        .section-title {
+            text-align: center;
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            margin-top: 40px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .chart-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            overflow: hidden;
+            min-height: 400px; /* Додали мінімальну висоту, щоб графік не сплюснуло */
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Аналітичний дашборд Авіакомпанії</h1>
+
+    <div style="background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center;">
+        <form method="get">
+            <label for="min_price" style="font-weight: bold; margin-right: 10px;">
+                Фільтр пасажирів (мін. ціна квитка):
+            </label>
+            <input type="number" id="min_price" name="min_price" value="{{ current_min_price }}"
+                   style="padding: 5px; border: 1px solid #ccc; border-radius: 4px;">
+            <button type="submit"
+                    style="background-color: #007bff; color: white; border: none; padding: 6px 15px; border-radius: 4px; cursor: pointer; margin-left: 10px;">
+                Застосувати фільтр
+            </button>
+            <a href="{% url 'dashboard' %}" style="margin-left: 10px; color: #666; text-decoration: none;">Скинути</a>
+        </form>
+    </div>
+    <div style="text-align: center; margin-bottom: 20px;">
+        <a href="{% url 'performance' %}"
+           style="background-color: #6f42c1; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+           Запустити тест продуктивності (Багатопотоковість)
+        </a>
+    </div>
+
+    <div class="section-title">Графіки Plotly (Основне завдання)</div>
+    <div class="dashboard-container">
+        {% for graph in plotly_graphs %}
+            <div class="chart-box">
+                {{ graph|safe }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="section-title">Графіки Bokeh (Додаткове завдання)</div>
+    <div class="dashboard-container">
+        {% for script, div in bokeh_data %}
+            <div class="chart-box">
+                {{ script|safe }}
+                {{ div|safe }}
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

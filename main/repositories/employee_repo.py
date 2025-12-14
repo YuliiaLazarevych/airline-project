@@ -10,6 +10,8 @@ class EmployeeRepository(BaseRepository):
         return self._model.objects.filter(position=role)
 
     def get_employee_flight_count(self):
-        return self._model.objects.annotate(
+        # Ми використовуємо 'flightemployee' - це автоматичне ім'я зворотного зв'язку,
+        # яке Django створює для моделі FlightEmployee.
+        return Employee.objects.annotate(
             flight_count=Count('flightemployee')
-        ).values('id', 'first_name', 'last_name', 'position', 'flight_count').order_by('-flight_count')
+        ).values('id', 'first_name', 'last_name', 'flight_count').order_by('-flight_count')

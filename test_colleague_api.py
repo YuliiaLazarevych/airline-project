@@ -15,10 +15,10 @@ print("GET by ID:", response.json())
 
 # Create item
 data = {
-    "title": "Мій Фільм",
-    "duration": 120,
-    "rating": 8.5,
-    "release_date": "2025-11-10",
+    "title": "try",
+    "duration": 98,
+    "rating": 8.7,
+    "release_date": "2025-12-10",
     "description": "Тестовий фільм",
 }
 response = requests.post(BASE_URL + "films/", json=data, auth=(USERNAME, PASSWORD))
@@ -27,7 +27,7 @@ print(response.json())
 
 # Update item by ID
 update_data = {
-    "title": "Мій Фільм 2",
+    "title": "Мій Фільм 5",
     "duration": 120,
     "rating": 8.5,
     "release_date": "2025-11-10",
@@ -37,5 +37,5 @@ response = requests.put(BASE_URL + "films/3/", json=update_data, auth=(USERNAME,
 print("PUT:", response.json())
 
 # Delete item by ID
-response = requests.delete(BASE_URL + "films/1/", auth=(USERNAME, PASSWORD))
+response = requests.delete(BASE_URL + "films/2/", auth=(USERNAME, PASSWORD))
 print("DELETE:", response.status_code)

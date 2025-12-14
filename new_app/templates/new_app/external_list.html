@@ -1,0 +1,18 @@
+<h1>Список фільмів (за допомогою API)</h1>
+
+<table border="1">
+    <tr>
+        <th>Назва</th>
+        <th>Дія</th>
+    </tr>
+    {% for film in films %}
+    <tr>
+        <td>{{ film.title }}</td>
+        <td>
+            <form action="{% url 'delete_external_film' film.id %}" method="POST">
+                {% csrf_token %} <button type="submit">Видалити</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

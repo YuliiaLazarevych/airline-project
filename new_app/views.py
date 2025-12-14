@@ -1,3 +1,4 @@
+import requests
 from django.shortcuts import render, get_object_or_404, redirect
 
 # Create your views here.
@@ -176,3 +177,19 @@ def ticket_delete(request, pk):
         return redirect('ticket_list')
     return render(request, 'new_app/tickets/ticket_confirm_delete.html', {'ticket': ticket})
 
+
+API_BASE_URL = "http://127.0.0.1:8001/api/films/"
+API_AUTH = ("test", "1234")
+
+def external_films_view(request):
+    try:
+        response = requests.get(API_BASE_URL, auth=API_AUTH)
+        films = response.json() if response.status_code == 200 else []
+    except:
+        films = []
+    return render(request, 'new_app/external_list.html', {'films': films})
+
+def delete_external_film(request, film_id):
+    if request.method == "POST":
+        requests.delete(f"{API_BASE_URL}{film_id}/", auth=API_AUTH)
+    return redirect('external_films_view')

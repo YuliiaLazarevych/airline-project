@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Аналіз продуктивності</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; padding: 20px; text-align: center; }
+        .container { max_width: 1000px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .stats-box { background: #e8f5e9; padding: 15px; border-radius: 5px; margin: 20px 0; border: 1px solid #c8e6c9; }
+        .back-btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; }
+        .back-btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Аналіз паралельних обчислень</h1>
+        <p>Експеримент: виконання <b>{{ total_requests }}</b> "важких" запитів до бази даних.</p>
+
+        <div class="stats-box">
+            <h3>Найкращий результат:</h3>
+            <p>Оптимальна кількість потоків: <b>{{ best_workers }}</b></p>
+            <p>Мінімальний час виконання: <b>{{ best_time }} сек</b></p>
+        </div>
+
+        <div>
+            {{ performance_graph|safe }}
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="back-btn">Повернутися на Дашборд</a>
+    </div>
+
+</body>
+</html>
